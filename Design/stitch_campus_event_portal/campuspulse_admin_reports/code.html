@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusPulse — Admin Reports</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#DCE1FF',
+        'on-primary-soft': '#001551',
+        'secondary': '#855300',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FEA619',
+        'on-secondary-container': '#2A1700',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCF',
+        'on-tertiary-container': '#390C00',
+        'success': '#0F6E52',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#472A00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F7F9FC',
+        'on-background': '#1A1B23',
+        'surface': '#F7F9FC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F2F8',
+        'surface-container': '#E8ECF4',
+        'surface-container-high': '#E2E1ED',
+        'on-surface': '#1A1B23',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#1A1B23',
+        'inverse-on-surface': '#F7F9FC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navbar with Corner Role Switcher & Database User ID Dropdowns -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-6 h-16 flex items-center justify-between gap-gutter-md">
+
+      <!-- Left Corner: Brand + Role Switcher Dropdown -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">CampusPulse</span>
+        </div>
+
+        <div class="h-5 w-px bg-outline-variant hidden sm:block" aria-hidden="true"></div>
+
+        <!-- COMPONENT: dropdown-menu-standard (Role Switcher) -->
+        <div id="role-dropdown-wrapper" data-component-id="dropdown-menu-standard" data-component-type="dropdown-menu" data-component-variant="standard" class="relative">
+          <button id="role-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-roles" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">badge</span>
+            <span id="role-trigger-label" class="font-label text-label-md" data-design-text-token="label-md">Role: Admin</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <ul role="menu" id="menu-roles" hidden class="absolute left-0 mt-1.5 w-60 bg-surface-container-lowest border border-outline-variant rounded shadow-lg py-1 z-40">
+            <li role="menuitem" data-role="student" class="role-option px-3 py-2 flex items-center justify-between hover:bg-surface-container-low cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Student</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Browse &amp; register for events</span>
+              </div>
+              <span class="role-check material-symbols-outlined text-title-md text-primary hidden" aria-hidden="true">check</span>
+            </li>
+            <li role="menuitem" data-role="organizer" class="role-option px-3 py-2 flex items-center justify-between hover:bg-surface-container-low cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Organizer</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Create events, register &amp; rosters</span>
+              </div>
+              <span class="role-check material-symbols-outlined text-title-md text-primary hidden" aria-hidden="true">check</span>
+            </li>
+            <li role="menuitem" data-role="admin" class="role-option px-3 py-2 flex items-center justify-between bg-primary-soft text-on-primary-soft cursor-pointer">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Admin</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Campus reports &amp; analytics</span>
+              </div>
+              <span class="role-check material-symbols-outlined text-title-md text-primary" aria-hidden="true">check</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Corner: Database User ID Dropdown -->
+      <div class="flex items-center gap-gutter-sm">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container-low font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+          users.id
+        </span>
+
+        <!-- COMPONENT: dropdown-menu-with-icon (Database User ID Selector) -->
+        <div id="userid-dropdown-wrapper" data-component-id="dropdown-menu-with-icon" data-component-type="dropdown-menu" data-component-variant="with-icon" class="relative">
+          <button id="userid-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-db-ids" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">database</span>
+            <span id="userid-trigger-label" class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">1d00f881-...772f</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <ul role="menu" id="menu-db-ids" hidden class="absolute right-0 mt-1.5 w-80 bg-surface-container-lowest border border-outline-variant rounded shadow-lg py-1 z-40 max-h-80 overflow-y-auto"></ul>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-[1360px] w-full mx-auto px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-gutter-lg items-start">
+
+    <!-- Left Sticky Identity & Report Filter Rail -->
+    <aside class="lg:sticky lg:top-22 flex flex-col gap-gutter-md">
+      <section class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Active DB Session</span>
+          <span class="px-2 py-0.5 rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-md" data-design-text-token="label-md">Admin</span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <span id="rail-user-email" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">dean.keller@university.edu</span>
+          <span id="rail-user-uuid" class="font-mono text-mono-sm text-on-surface-variant break-all" data-design-text-token="mono-sm">1d00f881-63e2-4b7c-994d-772f</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant pt-1 border-t border-outline-variant" data-design-text-token="body-sm">
+          Read-only campus oversight: capacity fill rates, organizer activity, and registration totals.
+        </p>
+      </section>
+
+      <nav aria-label="Admin reports navigation" class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+        <button type="button" class="w-full flex items-center justify-between px-3 py-2 rounded bg-primary-soft text-on-primary-soft font-label text-label-md text-left">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Campus Reports</span>
+          </span>
+        </button>
+      </nav>
+
+      <section class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Report Scope</span>
+        <code class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">events × registrations × users</code>
+        <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">4 events · 298 registrations</p>
+      </section>
+    </aside>
+
+    <!-- Main Admin Reports Content -->
+    <main class="flex flex-col gap-gutter-lg min-w-0">
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Admin Reports</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Campus-wide event capacity utilization, organizer distribution, and registration telemetry.
+        </p>
+      </div>
+
+      <!-- Admin KPI Strip -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Campus Events</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">events</span>
+          </div>
+          <p class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">4</p>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Registrations</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">registrations</span>
+          </div>
+          <p class="font-headline text-headline-lg text-secondary tabular-nums" data-design-text-token="headline-lg">298</p>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Average Fill Rate</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">utilization</span>
+          </div>
+          <p class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">79%</p>
+        </article>
+      </section>
+
+      <!-- Capacity Utilization Breakdown -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Capacity Utilization by Event</h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Live Fill %</span>
+        </div>
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between text-body-md">
+              <span class="font-medium text-on-surface">Distributed Systems Architecture Talk</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">60 / 60 (100%)</span>
+            </div>
+            <div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden"><div class="h-full bg-error w-full"></div></div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between text-body-md">
+              <span class="font-medium text-on-surface">Product Design &amp; Prototyping Jam</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">40 / 45 (89%)</span>
+            </div>
+            <div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden"><div class="h-full bg-secondary w-11/12"></div></div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between text-body-md">
+              <span class="font-medium text-on-surface">AI &amp; Robotics Hackathon Kickoff</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">84 / 120 (70%)</span>
+            </div>
+            <div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden"><div class="h-full bg-primary w-2/3"></div></div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between text-body-md">
+              <span class="font-medium text-on-surface">Amphitheater Indie Acoustic Night</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">114 / 180 (63%)</span>
+            </div>
+            <div class="w-full h-2 bg-surface-container rounded-sm overflow-hidden"><div class="h-full bg-primary w-3/5"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Event & Registration Audit Table -->
+      <section data-component-id="table-admin-report" data-component-type="table" data-component-variant="standard" class="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Event &amp; Registration Audit</h2>
+          <span class="px-2.5 py-0.5 rounded-sm bg-primary-soft text-on-primary-soft font-label text-label-md" data-design-text-token="label-md">All Organizers</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Event UUID</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Title</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Organizer UUID</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Registered / Cap</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant">evt_91a4...3f02</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface font-medium">AI &amp; Robotics Hackathon Kickoff</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant">7c44e912...552a</td>
+                <td class="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums">84 / 120</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-md">open</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant">evt_44c8...8a19</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface font-medium">Product Design &amp; Prototyping Jam</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant">5b81a309...401b</td>
+                <td class="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums">40 / 45</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-md">almost_full</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant">evt_72f1...1c44</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface font-medium">Amphitheater Indie Acoustic Night</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant">7c44e912...552a</td>
+                <td class="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums">114 / 180</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-md">open</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant">evt_18b0...9e71</td>
+                <td class="px-4 py-3 font-body text-body-md text-on-surface font-medium">Distributed Systems Architecture Talk</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant">5b81a309...401b</td>
+                <td class="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums">60 / 60</td>
+                <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-error-container text-on-error-container font-label text-label-md">closed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const dbUsers = [
+        { id: "1d00f881-63e2-4b7c-994d-772f", email: "dean.keller@university.edu", role: "admin" },
+        { id: "7c44e912-10b8-4a1d-883c-552a", email: "sofia.rodriguez@university.edu", role: "organizer" },
+        { id: "5b81a309-72c4-4f9e-a110-401b", email: "marcus.vance@university.edu", role: "organizer" },
+        { id: "8a2f4c10-91b2-4e8a-b12f-c91d", email: "maya.patel@university.edu", role: "student" },
+        { id: "3f19d004-44a1-4c2b-903a-810e", email: "liam.chen@university.edu", role: "student" }
+      ];
+      let currentUser = dbUsers[0];
+
+      function shortUuid(uuid) {
+        return uuid.slice(0, 8) + "..." + uuid.slice(-4);
+      }
+
+      function renderUserDropdown() {
+        const menu = document.getElementById("menu-db-ids");
+        document.getElementById("userid-trigger-label").textContent = shortUuid(currentUser.id);
+        document.getElementById("rail-user-email").textContent = currentUser.email;
+        document.getElementById("rail-user-uuid").textContent = currentUser.id;
+        menu.innerHTML = dbUsers.map(u => `
+          <li role="menuitem" data-userid="${u.id}" class="userid-option px-3 py-2 flex items-center justify-between gap-2 cursor-pointer ${u.id === currentUser.id ? 'bg-primary-soft text-on-primary-soft' : 'text-on-surface hover:bg-surface-container-low'}">
+            <div class="flex flex-col min-w-0">
+              <span class="font-mono text-mono-sm truncate">${u.id}</span>
+              <span class="font-body text-body-sm text-on-surface-variant truncate">${u.email}</span>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm shrink-0">${u.role}</span>
+          </li>
+        `).join("");
+        menu.querySelectorAll(".userid-option").forEach(el => {
+          el.addEventListener("click", () => {
+            const picked = dbUsers.find(u => u.id === el.dataset.userid);
+            if (picked) {
+              currentUser = picked;
+              menu.hidden = true;
+              renderUserDropdown();
+            }
+          });
+        });
+      }
+
+      document.getElementById("role-trigger").addEventListener("click", () => {
+        const menu = document.getElementById("menu-roles");
+        menu.hidden = !menu.hidden;
+        document.getElementById("menu-db-ids").hidden = true;
+      });
+      document.getElementById("userid-trigger").addEventListener("click", () => {
+        const menu = document.getElementById("menu-db-ids");
+        menu.hidden = !menu.hidden;
+        document.getElementById("menu-roles").hidden = true;
+      });
+
+      renderUserDropdown();
+    })();
+  </script>
+
+
+</body></html>
